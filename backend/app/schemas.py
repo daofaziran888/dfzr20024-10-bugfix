@@ -19,6 +19,9 @@ class ActionResult(BaseModel):
     ok: bool
     message: str
     entry: dict[str, Any] | None = None
+    receipt: dict[str, Any] | None = None
+    conflict: dict[str, Any] | None = None
+    duplicated: bool = False
 
 
 class EntryPayload(BaseModel):
@@ -29,3 +32,5 @@ class EntryPayload(BaseModel):
 class ActionPayload(BaseModel):
     action: str
     remark: str | None = None
+    # 部分动作（核对实物、编号更正、结案成果等）需要结构化参数。
+    values: dict[str, Any] = Field(default_factory=dict)

@@ -251,3 +251,95 @@ h2 {
     max-height: 90dvh;
   }
 }
+
+/* ===== 同号实物身份核对 ===== */
+.notice-banner {
+  display: flex;
+  gap: 8px;
+  align-items: flex-start;
+  border: 1px solid #e0b341;
+  background: #fdf6e3;
+  color: #7a5b12;
+  border-radius: 8px;
+  padding: 10px 12px;
+  font-size: 13px;
+  margin: 10px 0;
+  white-space: pre-wrap;
+}
+.notice-banner.error { border-color: #e0a39a; background: #fdecea; color: #b42318; }
+.notice-banner.success { border-color: #9fc7a8; background: #ecf6ee; color: #1d6b35; }
+.conflict-badge,
+.state-badge {
+  display: inline-block;
+  border-radius: 999px;
+  padding: 1px 8px;
+  font-size: 11px;
+  line-height: 18px;
+  white-space: nowrap;
+  margin-left: 4px;
+  vertical-align: middle;
+}
+.conflict-badge { background: #fdecea; color: #b42318; border: 1px solid #f0b8b0; cursor: pointer; }
+.state-badge.pending { background: #fff4e0; color: #9a6700; border: 1px solid #eccf8d; }
+.state-badge.verified { background: #e7f4ec; color: #1d6b35; border: 1px solid #a9d3b6; }
+.state-badge.duplicate { background: #fdecea; color: #b42318; border: 1px solid #f0b8b0; }
+.state-badge.closed { background: #e8eefc; color: #1f4bb0; border: 1px solid #b9cbf2; }
+.state-badge.merged { background: #eef0f2; color: #52606d; border: 1px solid #cfd8e3; }
+.cell-with-badge { display: flex; flex-wrap: wrap; align-items: center; gap: 2px; }
+.row-actions .btn.mini,
+.row-actions .link.mini { font-size: 12px; }
+.row-actions .btn.mini { min-height: 0; padding: 2px 8px; font-size: 12px; }
+
+.receipt-modal { width: min(640px, 100%); }
+.receipt-head { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+.receipt-head h3 { margin: 0; font-size: 18px; }
+.receipt-stamp {
+  border: 2px solid #1d6b35; color: #1d6b35; border-radius: 6px;
+  padding: 2px 10px; font-weight: 700; font-size: 13px; transform: rotate(-6deg);
+  letter-spacing: 2px;
+}
+.receipt-no {
+  font-family: 'IBM Plex Mono', ui-monospace, monospace;
+  font-size: 15px; font-weight: 700; color: #173c32;
+  background: #e6ede7; border: 1px dashed #708c70; border-radius: 6px;
+  padding: 8px 10px; margin: 12px 0; word-break: break-all;
+}
+.receipt-grid { display: grid; grid-template-columns: 110px 1fr; gap: 6px 12px; margin: 0; }
+.receipt-grid dt { color: var(--muted); font-size: 12px; }
+.receipt-grid dd { margin: 0; font-size: 13px; word-break: break-word; }
+
+.ref-picker { border: 1px solid var(--border); border-radius: 8px; padding: 12px; background: #fafbfc; margin-bottom: 12px; }
+.ref-picker-title { font-size: 13px; font-weight: 700; margin: 0 0 8px; color: #344e40; }
+.ref-number-row { display: flex; gap: 8px; flex-wrap: wrap; }
+.ref-number-row input { flex: 1; min-width: 180px; font: inherit; border: 1px solid #9eafa4; border-radius: 6px; padding: 8px; }
+.candidate-list { display: flex; flex-direction: column; gap: 8px; margin-top: 10px; }
+.candidate-card {
+  display: flex; gap: 10px; align-items: flex-start; text-align: left;
+  border: 1px solid var(--border); background: #fff; border-radius: 8px; padding: 10px;
+  cursor: pointer; width: 100%;
+}
+.candidate-card.selected { border-color: var(--brand); box-shadow: 0 0 0 2px rgb(31 111 235 / 18%); }
+.candidate-card .candidate-main { flex: 1; min-width: 0; }
+.candidate-card .candidate-title { font-size: 13px; font-weight: 700; }
+.candidate-card .candidate-meta { font-size: 12px; color: var(--muted); margin-top: 2px; }
+.candidate-card .candidate-relation { font-size: 11px; color: #9a6700; }
+.receipt-card {
+  margin-top: 10px; border: 1px solid #9fc7a8; background: #ecf6ee;
+  border-radius: 8px; padding: 10px 12px; font-size: 13px;
+}
+.receipt-card .receipt-card-no { font-family: ui-monospace, monospace; font-weight: 700; color: #1d6b35; }
+.dialog-field { display: block; margin-bottom: 10px; }
+.dialog-field > span { display: block; color: var(--muted); font-size: 12px; margin-bottom: 4px; }
+.dialog-field input, .dialog-field textarea, .dialog-field select {
+  width: 100%; font: inherit; border: 1px solid #9eafa4; border-radius: 6px; padding: 8px;
+}
+.dialog-field textarea { min-height: 72px; resize: vertical; }
+.dialog-hint { font-size: 12px; color: var(--muted); margin: 4px 0 0; }
+.receipt-list { display: flex; flex-direction: column; gap: 8px; max-height: 60vh; overflow: auto; }
+.receipt-list-item {
+  border: 1px solid var(--border); border-radius: 8px; padding: 10px 12px; background: #fff;
+  cursor: pointer; text-align: left; width: 100%;
+}
+.receipt-list-item:hover { border-color: var(--brand); }
+.receipt-list-item .rl-no { font-family: ui-monospace, monospace; font-weight: 700; font-size: 13px; }
+.receipt-list-item .rl-meta { font-size: 12px; color: var(--muted); margin-top: 2px; }

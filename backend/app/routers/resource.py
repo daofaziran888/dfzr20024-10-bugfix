@@ -88,11 +88,21 @@ def create_entry(module: str, payload: EntryPayload) -> ActionResult:
     entry, missing = service.create_entry(payload.values)
     if missing:
         return ActionResult(ok=False, message=f"缺少必填字段：{'、'.join(missing)}")
-    return ActionResult(ok=True, message=f"{service.ENTITY}已登记", entry=entry)
+    message = f"{service.ENTITY}已登记"
+    conflict = None
+    if entry:
+        # 同号冲突等登记提示由领域服务写入记录，路由只负责如实透传。
+        if entry.get("登记提示"):
+            message = str(entry["登记提示"])
+        conflict = entry.get("冲突详情")
+    return ActionResult(ok=True, message=message, entry=entry, conflict=conflict)
 
 
 @router.post("/{module}/{entry_id}/actions", response_model=ActionResult)
 def run_action(module: str, entry_id: int, payload: ActionPayload) -> ActionResult:
     service = require_service(module)
-    entry, message = service.run_action(entry_id, payload.action.strip())
-    return ActionResult(ok=entry is not None, message=message, entry=entry)
+    entry, message = service.run_action(
+        entry_id, payload.action.strip(), payload.values, payload.remark
+    )
+    receipt = entry.get("核对回执") if isinstance(entry, dict) and entry.get("核对回执") else None
+    return ActionResult(ok=entry is not None, message=message, entry=entry, receipt=receipt)

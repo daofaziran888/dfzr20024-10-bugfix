@@ -7,9 +7,12 @@ from __future__ import annotations
 
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
+from fastapi.responses import JSONResponse
 
 from app.config import settings
 from app.routers import ROUTERS
+from app.schemas import ActionResult
+from app.services.errors import BusinessConflict
 from app.store import store
 
 app = FastAPI(title="古籍数字化修复管理平台", version="1.0.0")
@@ -21,6 +24,15 @@ app.add_middleware(
     allow_methods=["*"],
     allow_headers=["*"],
 )
+
+
+@app.exception_handler(BusinessConflict)
+async def business_conflict_handler(_request, exc: BusinessConflict) -> JSONResponse:
+    """业务冲突沿用平台契约：HTTP 200 + {ok:false, message, conflict}。"""
+    return JSONResponse(
+        status_code=200,
+        content=ActionResult(ok=False, message=exc.message, conflict=exc.details).model_dump(),
+    )
 
 @app.get("/api/health")
 def health() -> dict[str, object]:
